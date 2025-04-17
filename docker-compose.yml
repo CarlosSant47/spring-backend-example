@@ -1,0 +1,23 @@
+services:
+  bk-backend-example:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: bk-backend-example
+    env_file:
+      - stack.env
+    networks:
+        - databases-network
+        - external-server
+    ports:
+      - "8080:8080"
+
+
+networks:
+  databases-network:
+    external: true
+    name: databases-network
+  external-server:
+    external: true
+    name: external-server
+
