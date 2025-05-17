@@ -1,6 +1,13 @@
 FROM openjdk:17-alpine
-RUN addgroup -S spring && adduser -S spring -G spring
-USER spring:spring
-ARG JAR_FILE=target/*.jar
-COPY ${JAR_FILE} app.jar
-ENTRYPOINT ["java","-jar","/app.jar"]
+
+# Crear directorio para la app
+WORKDIR /app
+
+# Copiar el JAR generado al contenedor
+COPY target/*.jar app.jar
+
+# Exponer el puerto en el que tu app corre (por defecto 8080)
+EXPOSE 8080
+
+# Comando para ejecutar la aplicación
+ENTRYPOINT ["java", "-jar", "app.jar"]
