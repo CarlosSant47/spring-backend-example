@@ -1,11 +1,11 @@
-
+# Etapa 1: build de la app
 FROM maven:3.8.8-eclipse-temurin-17-alpine AS build
 WORKDIR /app
 COPY . .
 RUN mvn clean package -DskipTests
 
 
-
+# Etapa 2: imagen final ligera
 FROM openjdk:17-alpine
 # Crear directorio para la app
 WORKDIR /app
