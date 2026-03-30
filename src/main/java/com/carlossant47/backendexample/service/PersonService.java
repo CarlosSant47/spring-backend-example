@@ -1,6 +1,7 @@
 package com.carlossant47.backendexample.service;
 
 
+import com.carlossant47.backendexample.entitys.Operation;
 import com.carlossant47.backendexample.entitys.Person;
 import com.carlossant47.backendexample.model.PersonModel;
 import com.carlossant47.backendexample.model.PersonRequestModel;
